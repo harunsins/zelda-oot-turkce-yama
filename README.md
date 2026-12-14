@@ -1,51 +1,44 @@
+[![The Legend of Zelda: Ocarina of Time Türkçe Yama](assets/kapak.webp)](https://harunsins.github.io/zelda-oot-turkce-yama/)
+
 <div align="center">
 
-<img src="assets/zelda-ocarina-of-time-logo.png" alt="The Legend of Zelda: Ocarina of Time" width="530">
+**[Türkçe yamayı indir · v1.1 · ZIP · 3,67 MB](https://harunsins.github.io/zelda-oot-turkce-yama/downloads/Zelda_OOT_Turkce_Yama_v1.1.zip)**
 
-# Türkçe Yama
-
-**The Legend of Zelda: Ocarina of Time için Türkçe dil yaması.**
-
-Menüler, eşya açıklamaları ve diyalogları Türkçe oynamak için hazırlanmış bağımsız bir hayran çalışması.
-
-[**Yamayı İndir (ZIP)**](downloads/Zelda_OOT_Turkce_Yama_v1.1.zip) · [**Tanıtım Sitesi**](https://harunsins.github.io/zelda-oot-turkce-yama/) · [**Animasyonlu Kurulum**](kurulum.html) · [**GameBanana**](https://gamebanana.com/mods/740265) · [**Ayrıntılı Kurulum (MD)**](KURULUM.md)
+[Proje sitesi](https://harunsins.github.io/zelda-oot-turkce-yama/) · [Görsel kurulum rehberi](https://harunsins.github.io/zelda-oot-turkce-yama/kurulum.html) · [Sık sorulanlar](https://harunsins.github.io/zelda-oot-turkce-yama/#sorular) · [GameBanana](https://gamebanana.com/mods/740265)
 
 </div>
 
-## Sürüm bilgileri
+## Ocarina of Time Türkçe Yama
 
-| | |
-|---|---|
-| **Türkçe yama sürümü** | **v1.1** · İlk herkese açık sürüm |
-| **Hedef oyun sürümü** | **2.0.0** |
-| **Seçilmesi gereken oyun dili** | **American English** |
-| **Oyun kimliği** | `0400486024DEC000` |
+Bu yama, *The Legend of Zelda: Ocarina of Time*’ın **Switch 2** sürümündeki menüleri, eşya açıklamalarını ve diyalogları Türkçeye çevirir.
 
-## Nasıl kurulur?
+| Oyun sürümü | Oyun kimliği | Oyun dili |
+| :--- | :--- | :--- |
+| **2.0.0** | `0400486024DEC000` | **American English** |
 
-1. [**Türkçe yamayı indir**](downloads/Zelda_OOT_Turkce_Yama_v1.1.zip) ve ZIP dosyasını çıkar.
-2. Emülatörde oyunun **mod klasörünü** aç. Daha önce yüklenmiş bir Türkçe yama varsa yedekleyip kaldır.
-3. Arşivdeki `TurkceYama` klasörünü mod dizinine kopyala.
-4. Yamayı etkinleştir, oyun dilini **American English** olarak seç ve oyunu başlat.
+## Kurulum
 
-Klasör yapısı: `0400486024DEC000/TurkceYama/romfs`
+1. Oyunu kapatın ve [yama arşivini](https://harunsins.github.io/zelda-oot-turkce-yama/downloads/Zelda_OOT_Turkce_Yama_v1.1.zip) çıkarın.
+2. Emülatörde oyuna sağ tıklayıp **Open Mod Data Location** seçeneğini açın. Eski bir yama varsa klasörünü yedeklemek için bu dizinin dışına taşıyın.
+3. Arşivden çıkan `TurkceYama` klasörünü mod dizinine kopyalayın. Klasörü açtığınızda doğrudan `romfs` görünmeli.
+4. **Configure Game → Mods** bölümünde **TurkceYama** kutusunu işaretleyin. Oyun dilini **American English** olarak ayarlayın, ayarları kaydedin ve oyunu başlatın.
 
-**[Animasyonlu kurulum rehberi](kurulum.html)** · [Ayrıntılı kurulum talimatları](KURULUM.md) · [Düz metin kurulum rehberi](KURULUM.txt)
+**Neden American English?** Yama, Amerikan İngilizcesi metinlerinin yerine Türkçe çeviriyi yükler. Dil listesinde ayrı bir Türkçe seçeneği görünmez. Ana menüde **Yeni Oyun** yazıyorsa kurulum tamamdır.
 
-## Oyun içinden ekran görüntüleri
+[Adımları görsellerle takip edin](https://harunsins.github.io/zelda-oot-turkce-yama/kurulum.html) · [Kurulum, güncelleme ve kaldırma](KURULUM.md)
 
-| Ana menü | Ekipman |
-|:---:|:---:|
-| <img src="assets/01-ana-menu.webp" alt="Türkçe ana menü" width="410"> | <img src="assets/04-ekipman.webp" alt="Türkçe ekipman ekranı" width="410"> |
-| **Harita** | **NPC konuşması** |
-| <img src="assets/08-harita.webp" alt="Türkçe harita" width="410"> | <img src="assets/11-npc-konusmasi.webp" alt="Türkçe NPC konuşması" width="410"> |
+## Oyundan görüntüler
 
-**[Tüm ekran görüntülerini tanıtım sitesinde incele](https://harunsins.github.io/zelda-oot-turkce-yama/#goruntuler)**
+| Ana menü | Kokiri’de bir sohbet |
+| :---: | :---: |
+| ![Türkçe ana menü](assets/01-ana-menu.webp) | ![Türkçe diyalog örneği](assets/11-npc-konusmasi.webp) |
+| **Ekipman** | **Harita** |
+| ![Kokiri Kılıcı açıklaması](assets/04-ekipman.webp) | ![Kokiri Ormanı haritası](assets/08-harita.webp) |
 
-## Bilgilendirme
+[Tüm ekran görüntülerini inceleyin](https://harunsins.github.io/zelda-oot-turkce-yama/#goruntuler)
 
-Bu yama **resmî olmayan bir hayran çalışmasıdır**. Nintendo ile bağlantılı değildir ve Nintendo tarafından onaylanmamıştır. *The Legend of Zelda* ve ilgili oyun varlıklarının hakları ilgili hak sahiplerine aittir.
+---
 
-**Oyun ve emülatör bu pakete dahil değildir.** Yama, hedef sürüm için hazırlanmıştır; oyun içindeki tüm durumların kusursuz çalıştığı garanti edilmez.
+**Türkçe çeviri · HarunSins**
 
-**Diğer yayın sayfamız:** [GameBanana · Zelda Ocarina of Time Türkçe Yama](https://gamebanana.com/mods/740265)
+Bağımsız bir hayran çevirisidir. Nintendo ile bağlantısı yoktur. Paket oyun veya emülatör içermez.

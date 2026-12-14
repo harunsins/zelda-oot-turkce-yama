@@ -1,97 +1,151 @@
-(()=>{
-  const root=document.documentElement;
-  const themeButtons=[...document.querySelectorAll('[data-theme-choice]')];
-  function updateTheme(theme,save){
-    const chosen=theme==='light'?'light':'dark';
-    root.dataset.theme=chosen;
-    themeButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeChoice===chosen)));
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content',chosen==='light'?'#f8f0df':'#101b15');
-    if(save)try{localStorage.setItem('zelda-oot-theme',chosen);}catch(_e){}
+(() => {
+  const $ = (selector) => document.querySelector(selector);
+  const root = document.documentElement;
+  const read = (key) => {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  };
+  const save = (key, value) => {
+    try {
+      localStorage.setItem(key, value);
+    } catch {}
+  };
+  const label = (button, text) => {
+    button.title = text;
+    button.setAttribute("aria-label", text);
+  };
+
+  const menu = $("#menu");
+  const nav = $("#links");
+  function toggleMenu(open) {
+    nav.classList.toggle("open", open);
+    menu.setAttribute("aria-expanded", open);
   }
-  themeButtons.forEach(b=>b.addEventListener('click',()=>updateTheme(b.dataset.themeChoice,true)));
-  updateTheme(root.dataset.theme==='light'?'light':'dark',false);
-  const audio=document.querySelector('#page-music');
-  const muteButton=document.querySelector('#music-toggle');
-  const volume=document.querySelector('#music-volume');
-  const readout=document.querySelector('#music-readout');
-  const widget=document.querySelector('.music-widget');
-  if(audio&&muteButton&&volume&&readout&&widget){
-    const get=(key,def)=>{try{return localStorage.getItem(key)??def}catch(_e){return def}};
-    const timeGet=()=>{try{return +sessionStorage.getItem('zelda-music-time')||0}catch(_e){return 0}};
-    let wanted=get('zelda-music-on','true')!=='false';
-    let active=false;
-    let raw=Number(get('zelda-music-volume','75'));
-    let value=Number.isFinite(raw)?Math.min(100,Math.max(0,raw)):75;
-    let resetBadgeTimer=null;
-    volume.value=String(Math.round(value));
-    function updateVolume(){
-      const v=Math.round(Number(volume.value));
-      audio.volume=Math.max(0,Math.min(1,v/100*.65));
-      volume.style.setProperty('--fill',v+'%');
-      readout.textContent=v+'%';
+  menu.addEventListener("click", () => toggleMenu(!nav.classList.contains("open")));
+  document.addEventListener("click", (event) => {
+    if (!menu.contains(event.target)) toggleMenu(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && nav.classList.contains("open")) {
+      toggleMenu(false);
+      menu.focus();
     }
-    function sync(){
-      active=!audio.paused;
-      muteButton.setAttribute('aria-pressed',String(active));
-      muteButton.setAttribute('aria-label',active?'Müziği kapat':'Müziği aç');
-      muteButton.title=active?'Müziği kapat':'Müziği aç';
-    }
-    function showReadout(){
-      if(resetBadgeTimer)clearTimeout(resetBadgeTimer);
-      widget.dataset.adjusting='true';
-    }
-    function hideReadout(delay=500){
-      if(resetBadgeTimer)clearTimeout(resetBadgeTimer);
-      resetBadgeTimer=setTimeout(()=>{widget.dataset.adjusting='false'},delay);
-    }
-    const start=async()=>{
-      if(!wanted)return;
-      try{
-        audio.muted=false;
-        if(audio.error)audio.load();
-        await audio.play();
-      }catch(_e){active=false}
-      sync();
-    };
-    function stop(){audio.pause();active=false;sync()}
-    updateVolume();sync();
-    audio.addEventListener('loadedmetadata',()=>{const t=timeGet();if(t>0&&t<audio.duration-.5)audio.currentTime=t},{once:true});
-    if(audio.readyState>=1){const t=timeGet();if(t>0&&t<audio.duration-.5)audio.currentTime=t}
-    muteButton.addEventListener('click',()=>{
-      if(!audio.paused){wanted=false;stop()}else{wanted=true;start()}
-      try{localStorage.setItem('zelda-music-on',String(wanted))}catch(_e){}
-    });
-    volume.addEventListener('pointerdown',showReadout);
-    volume.addEventListener('input',()=>{
-      showReadout();updateVolume();
-      try{localStorage.setItem('zelda-music-volume',volume.value)}catch(_e){}
-      hideReadout(900);
-    });
-    volume.addEventListener('pointerup',()=>hideReadout(550));
-    volume.addEventListener('pointercancel',()=>hideReadout(350));
-    volume.addEventListener('keyup',()=>hideReadout(550));
-    volume.addEventListener('blur',()=>hideReadout(350));
-    document.addEventListener('pointerup',()=>{if(widget.dataset.adjusting==='true')hideReadout(550)});
-    audio.addEventListener('pause',()=>{active=false;sync()});
-    audio.addEventListener('play',()=>{active=true;sync()});
-    document.addEventListener('pointerdown',e=>{if(!wanted||!audio.paused||widget.contains(e.target))return;start()},{passive:true});
-    document.addEventListener('keydown',e=>{if(!wanted||!audio.paused||['Tab','Shift','Control','Alt','Meta'].includes(e.key))return;start()});
-    document.addEventListener('visibilitychange',()=>{if(document.hidden){try{sessionStorage.setItem('zelda-music-time',audio.currentTime)}catch(_e){}}});
-    window.addEventListener('pagehide',()=>{try{sessionStorage.setItem('zelda-music-time',audio.currentTime)}catch(_e){}});
-    start();
+  });
+  const theme = $("#theme");
+  function reflectTheme() {
+    const light = root.dataset.theme === "light";
+    label(theme, light ? "Koyu temaya geç" : "Açık temaya geç");
+    $('meta[name="theme-color"]').content = light ? "#fffaf0" : "#071b1c";
   }
-  const links=[...document.querySelectorAll('[data-shot]')];
-  const box=document.querySelector('#lightbox');
-  if(links.length&&box){
-    const image=box.querySelector('#lightbox-img');const caption=box.querySelector('#lightbox-caption');
-    let current=0;
-    const show=(i)=>{current=(i+links.length)%links.length;const a=links[current];image.src=a.getAttribute('href');image.alt=a.querySelector('img').alt;caption.textContent=a.dataset.caption+' · '+(current+1)+' / '+links.length};
-    links.forEach((a,i)=>a.addEventListener('click',e=>{if(!box.showModal)return;e.preventDefault();show(i);box.showModal()}));
-    box.querySelector('#close-shot').addEventListener('click',()=>box.close());
-    box.querySelector('#prev-shot').addEventListener('click',()=>show(current-1));
-    box.querySelector('#next-shot').addEventListener('click',()=>show(current+1));
-    box.addEventListener('click',e=>{if(e.target===box)box.close()});
-    box.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();show(current-1)}if(e.key==='ArrowRight'){e.preventDefault();show(current+1)}});
-    box.addEventListener('close',()=>image.removeAttribute('src'));
+  theme.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+    save("zelda-oot-theme", root.dataset.theme);
+    reflectTheme();
+  });
+  reflectTheme();
+
+  const audio = $("audio");
+  const sound = $("#sound");
+  const volume = $("#volume");
+  volume.value = read("zelda-music-volume") ?? 45;
+  function setVolume() {
+    audio.volume = Number(volume.value) / 100;
+    $(".volume output").value = volume.value + "%";
   }
+  setVolume();
+  volume.addEventListener("input", () => {
+    setVolume();
+    save("zelda-music-volume", volume.value);
+  });
+  function reflectAudio() {
+    sound.setAttribute("aria-pressed", !audio.paused);
+    sound.title = audio.paused ? "Müziği aç" : "Müziği durdur";
+  }
+  audio.addEventListener("playing", reflectAudio);
+  audio.addEventListener("pause", reflectAudio);
+  sound.addEventListener("click", async () => {
+    if (!audio.paused) {
+      audio.pause();
+      return;
+    }
+    if (!audio.volume) {
+      volume.value = 45;
+      setVolume();
+    }
+    try {
+      await audio.play();
+    } catch {
+      sound.title = "Müzik yüklenemedi. Yeniden deneyin";
+    }
+  });
+
+  const rail = $(".rail");
+  if (!rail) return;
+  const shots = [...rail.children];
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const prev = $("#prev"),
+    next = $("#next");
+  rail.classList.add("ready");
+  $(".gallery-controls").hidden = false;
+  const stride = () => shots[1].offsetLeft - shots[0].offsetLeft;
+  function updateGallery() {
+    const start = Math.round(rail.scrollLeft / stride());
+    const end = Math.min(shots.length, start + Math.round(rail.clientWidth / stride()));
+    prev.disabled = start === 0;
+    next.disabled = end === shots.length;
+    $("#count").textContent = (end === start + 1 ? end : start + 1 + "–" + end) + " / " + shots.length;
+  }
+  function shift(direction) {
+    rail.scrollBy({ left: stride() * direction, behavior: motion.matches ? "instant" : "smooth" });
+  }
+  prev.addEventListener("click", () => shift(-1));
+  next.addEventListener("click", () => shift(1));
+  rail.addEventListener("scroll", updateGallery, { passive: true });
+  window.addEventListener("resize", updateGallery);
+  updateGallery();
+
+  const box = $("dialog"),
+    image = $("dialog img");
+  let index = 0;
+  function show(n) {
+    index = (n + shots.length) % shots.length;
+    const link = shots[index];
+    image.src = link.href;
+    image.alt = link.querySelector("img").alt;
+    $("dialog span").textContent = link.textContent.trim() + " · " + (index + 1) + " / " + shots.length;
+  }
+  shots.forEach((shot, n) =>
+    shot.addEventListener("click", (event) => {
+      if (!box.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      show(n);
+      box.showModal();
+    }),
+  );
+  $("#before").addEventListener("click", () => show(index - 1));
+  $("#after").addEventListener("click", () => show(index + 1));
+  $("#dismiss").addEventListener("click", () => box.close());
+  box.addEventListener("click", (event) => {
+    if (event.target === box) box.close();
+  });
+  box.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") show(index - 1);
+    if (event.key === "ArrowRight") show(index + 1);
+  });
+  let startX;
+  image.addEventListener(
+    "touchstart",
+    (event) => {
+      startX = event.touches.length === 1 ? event.touches[0].clientX : null;
+    },
+    { passive: true },
+  );
+  image.addEventListener("touchend", (event) => {
+    if (startX === null || event.touches.length) return;
+    const delta = event.changedTouches[0].clientX - startX;
+    if (Math.abs(delta) > 50) show(index - Math.sign(delta));
+  });
 })();

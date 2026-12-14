@@ -1,49 +1,338 @@
-<!doctype html><html lang="tr"><head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#101b15"><meta name="robots" content="index,follow,max-image-preview:large">
-  <title>Zelda Türkçe Yama Kurulumu | Detaylı Rehber</title><meta name="description" content="Zelda Ocarina of Time Türkçe yama nasıl kurulur? Mod dizinini açma, TurkceYama klasörünü kopyalama, Configure Game içinde etkinleştirme, adım adım animasyonlu anlatım.">
-  <link rel="canonical" href="https://harunsins.github.io/zelda-oot-turkce-yama/kurulum.html">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="Zelda Ocarina of Time Türkçe Yama">
-  <meta property="og:url" content="https://harunsins.github.io/zelda-oot-turkce-yama/kurulum.html"><meta property="og:title" content="Zelda Türkçe Yama Kurulumu | Detaylı Rehber"><meta property="og:description" content="Zelda Ocarina of Time Türkçe yama nasıl kurulur? Mod dizinini açma, TurkceYama klasörünü kopyalama, Configure Game içinde etkinleştirme, adım adım animasyonlu anlatım.">
-  <meta property="og:image" content="https://harunsins.github.io/zelda-oot-turkce-yama/assets/01-ana-menu.webp"><meta property="og:image:alt" content="Ocarina of Time Türkçe yama ana menü">
-  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Zelda Türkçe Yama Kurulumu | Detaylı Rehber"><meta name="twitter:image" content="https://harunsins.github.io/zelda-oot-turkce-yama/assets/01-ana-menu.webp">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="assets/site.css?v=20261114-icons" rel="stylesheet"><link href="assets/guide.css" rel="stylesheet">
-  <script>try{const t=localStorage.getItem('zelda-oot-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.dataset.theme='light';}catch(_e){}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://harunsins.github.io/zelda-oot-turkce-yama/kurulum.html","url":"https://harunsins.github.io/zelda-oot-turkce-yama/kurulum.html","inLanguage":"tr-TR","name":"Zelda Türkçe Yama Kurulumu | Detaylı Rehber","description":"Zelda Ocarina of Time Türkçe yama nasıl kurulur? Mod dizinini açma, TurkceYama klasörünü kopyalama, Configure Game içinde etkinleştirme, adım adım animasyonlu anlatım.","isPartOf":{"@type":"WebSite","name":"Zelda Ocarina of Time Türkçe Yama","url":"https://harunsins.github.io/zelda-oot-turkce-yama/"},"about":{"@type":"VideoGame","name":"The Legend of Zelda: Ocarina of Time"},"sameAs":["https://github.com/harunsins/zelda-oot-turkce-yama","https://gamebanana.com/mods/740265"]}</script>
-  <script src="assets/site.js?v=20261114-audio" defer></script><script src="assets/guide.js" defer></script>
-</head><body><header class="topbar"><nav class="container" aria-label="Ana gezinme">
-      <span class="header-symbol" aria-hidden="true"><svg viewBox="0 0 48 45"><path d="M24 2 35 22H13Z M12 23 23 43H1Z M36 23 47 43H25Z"/></svg></span>
-      <div class="header-actions"><div class="navlinks">
-         <a href="./">Ana Sayfa</a><a href="kurulum.html" aria-current="page">Kurulum</a><a href="./#goruntuler">Görseller</a>
-      </div><div class="controls"><div class="social-links" aria-label="Proje bağlantıları">
-<a class="social-link" href="https://github.com/harunsins/zelda-oot-turkce-yama" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub sayfamız"><img class="platform-icon" src="assets/github-mark.png" alt="" width="48" height="48"></a>
-<a class="social-link" href="https://gamebanana.com/mods/740265" target="_blank" rel="noopener noreferrer" title="GameBanana" aria-label="GameBanana sayfamız"><img class="platform-icon" src="assets/gamebanana-mark.png" alt="" width="48" height="48"></a>
-</div>
-      <div class="theme-switch" role="group" aria-label="Görünüm teması">
-        <button type="button" data-theme-choice="light" aria-label="Açık tema" title="Açık tema" aria-pressed="false"><img class="theme-art" src="assets/day-sun.png" alt="" width="48" height="48"></button>
-        <button type="button" data-theme-choice="dark" aria-label="Koyu tema" title="Koyu tema" aria-pressed="true"><img class="theme-art" src="assets/night-moon.png" alt="" width="48" height="48"></button>
-      </div><div class="music-widget" id="music-widget">
-  <button class="music-toggle" type="button" id="music-toggle" aria-label="Müziği aç" aria-pressed="false" title="Müziği aç"><span class="music-icon-set"><img class="music-note-art" src="assets/music-note.png" width="60" height="60" alt=""></span><output class="music-readout" id="music-readout" aria-hidden="true"></output></button>
-  <div class="music-volume"><input id="music-volume" type="range" min="0" max="100" value="75" step="1" aria-label="Müzik ses seviyesi"></div>
-</div></div></div>
-    </nav></header>
-<audio id="page-music" src="assets/kokiri-ambience.mp3?v=20261114-audio" preload="metadata" playsinline loop aria-label="Sitede arka plan müziği"></audio>
-<main><section class="guide-intro"><div class="container"><span class="eyebrow">Türkçe Yama v1.1</span><h1>Detaylı Kurulum Rehberi</h1></div></section>
-<div class="container"><section class="guide-card" aria-label="Animasyonlu Türkçe yama kurulum gösterimi">
-<div class="guide-top"><strong>Adım adım kurulum</strong></div>
-<div class="guide-display"><div class="demo-desktop" id="demo-desktop" data-stage="0">
-  <div class="sim-window"><div class="sim-bar"><span>Ocarina of Time | Oyun listesi</span><span class="sim-dots"><i></i><i></i><i></i></span></div>
-  <div class="sim-game"><div class="game-card" aria-hidden="true"></div><span class="game-title">The Legend of Zelda<br>Ocarina of Time</span></div></div>
-  <div class="context-menu"><span class="line">Configure Game...</span><span class="line selected">Open Mod Data Location</span><span class="line">Properties</span></div><div class="sim-file-explorer"><div class="explorer-head">▣ &nbsp; Dosya Gezgini <span class="crumb">... / 0400486024DEC000 / mods</span></div>
-<div class="explorer-body"><div class="explorer-side"><div class="file-icon zipped"></div><strong>Zelda_OOT_Turkce_Yama_v1.1.zip</strong><small>Arşivin içindeki TurkceYama klasörü</small></div>
-<div class="explorer-side"><div class="file-icon"></div><strong>Mod dizini</strong><small>TurkceYama klasörünü buraya bırak</small></div></div></div>
-<div class="drag-file"><span class="file-icon"></span>TurkceYama</div><div class="copy-success">✓ Klasör kopyalandı</div><div class="sim-config"><div class="config-head">⚙ &nbsp; Configure Game</div><div class="config-main"><div class="config-tabs"><span>General</span><span>System</span><span class="current">Mods</span><span>Graphics</span></div>
-<div class="config-row" id="config-row"><div><strong>TurkceYama</strong><small>Türkçe dil yaması · RomFS</small></div><span class="fake-check" aria-hidden="true"></span></div></div><div class="config-actions"><span>Save / Apply</span></div></div><div class="success-scene"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34"/><path d="m22 40 12 12 25-27"/></svg><h2>Yama Hazır!</h2><p>Mod etkinleştirildi. Oyun dilini American English olarak seçip Zelda’yı başlat.</p></div>
-  <div class="guide-pointer" aria-hidden="true"><svg viewBox="0 0 26 33" fill="white" stroke="#111" stroke-width="1.5"><path d="M3 2v27l7-8 4 10 5-2-4-9h9Z"/></svg></div>
-</div></div>
-<div class="guide-status"><div class="guide-explain" aria-live="polite"><h3 id="step-title">1. Oyunun mod menüsünü aç</h3><p id="step-description">Oyuna sağ tıkla.</p></div><div class="guide-playback"><button type="button" id="guide-prev" aria-label="Önceki adım">‹</button><button type="button" id="guide-play" aria-label="Animasyonu durdur">Durdur</button><button type="button" id="guide-next" aria-label="Sonraki adım">›</button></div></div>
-<div class="guide-chapters" aria-label="Animasyon adımları"><button type="button" data-guide-step="0" aria-current="step"><strong>1</strong> Sağ tık</button><button type="button" data-guide-step="1"><strong>2</strong> Mod dizini</button><button type="button" data-guide-step="2"><strong>3</strong> Klasörü taşı</button><button type="button" data-guide-step="3"><strong>4</strong> Modu etkinleştir</button><button type="button" data-guide-step="4"><strong>5</strong> Hazır</button></div></section>
-<div class="guide-extra"><p><strong>Kurulum:</strong> ZIP dosyasındaki <code>TurkceYama</code> klasörünü mod dizinine yerleştir. Modu <strong>Configure Game → Mods</strong> içinden etkinleştir. Oyun sürümü <strong>2.0.0</strong>, dil <strong>American English</strong> olmalıdır. Menü adları kullandığın emülatöre göre farklı olabilir. Ayrıntılar: <a href="KURULUM.md" style="text-decoration:underline;color:var(--gold)">KURULUM.md</a>.</p><a class="button" href="downloads/Zelda_OOT_Turkce_Yama_v1.1.zip" download>↓ &nbsp; Yamayı İndir</a></div></div>
-</main><footer><div class="container"><span>HarunSins · Zelda Ocarina of Time Türkçe Yama v1.1</span><span><a href="https://gamebanana.com/mods/740265" rel="noopener noreferrer" target="_blank">GameBanana</a> &nbsp;·&nbsp; <a href="https://github.com/harunsins/zelda-oot-turkce-yama" target="_blank" rel="noopener noreferrer">GitHub</a> &nbsp;·&nbsp; Gayriresmî hayran çalışması</span></div></footer></body></html>
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kurulum rehberi | Zelda Ocarina of Time Türkçe Yama</title>
+    <meta
+      name="description"
+      content="Ocarina of Time Türkçe yamasını emülatörde adım adım kurun. Mod klasörünü bulma, yamayı etkinleştirme ve oyun dili ayarları."
+    />
+    <meta name="theme-color" content="#071b1c" />
+    <link rel="canonical" href="https://harunsins.github.io/zelda-oot-turkce-yama/kurulum.html" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:title" content="Kurulum rehberi | Zelda Ocarina of Time Türkçe Yama" />
+    <meta property="og:url" content="https://harunsins.github.io/zelda-oot-turkce-yama/kurulum.html" />
+    <meta
+      property="og:description"
+      content="Ocarina of Time Türkçe yamasını emülatörde adım adım kurun. Mod klasörünü bulma, yamayı etkinleştirme ve oyun dili ayarları."
+    />
+    <meta property="og:image" content="https://harunsins.github.io/zelda-oot-turkce-yama/assets/kapak.webp" />
+    <meta property="og:image:alt" content="Ocarina of Time Türkçe Yama" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "inLanguage": "tr-TR",
+        "url": "https://harunsins.github.io/zelda-oot-turkce-yama/kurulum.html",
+        "name": "Kurulum rehberi | Zelda Ocarina of Time Türkçe Yama",
+        "description": "Ocarina of Time Türkçe yamasını emülatörde adım adım kurun. Mod klasörünü bulma, yamayı etkinleştirme ve oyun dili ayarları.",
+        "image": "https://harunsins.github.io/zelda-oot-turkce-yama/assets/kapak.webp",
+        "about": { "@type": "VideoGame", "name": "The Legend of Zelda: Ocarina of Time" }
+      }
+    </script>
+    <script>
+      try {
+        if (localStorage.getItem("zelda-oot-theme") === "light")
+          document.documentElement.dataset.theme = "light";
+      } catch {}
+    </script>
+    <link rel="preload" href="assets/fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/site.css?v=1214" />
+    <script defer src="assets/site.js?v=1214"></script>
+    <link rel="stylesheet" href="assets/guide.css?v=1214" />
+    <script defer src="assets/guide.js?v=1214"></script>
+    <noscript
+      ><style>
+        .bar {
+          height: auto;
+          flex-wrap: wrap;
+          padding: 16px 0;
+        }
+        .tools {
+          display: none;
+        }
+        nav {
+          display: flex;
+          position: static;
+          flex-wrap: wrap;
+          gap: 14px;
+          padding: 0;
+          box-shadow: none;
+        }
+        nav a {
+          padding: 8px 0;
+        }
+      </style></noscript
+    >
+  </head>
+  <body id="ust">
+    <a class="skip" href="#icerik">İçeriğe geç</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="./"
+          ><svg class="crest" aria-hidden="true" viewBox="0 0 36 32">
+            <path fill="currentColor" d="M18 0 27 15.6H9ZM9 16.4l9 15.5H0Zm18 0 9 15.5H18Z" /></svg
+          >Ocarina of Time</a
+        >
+        <nav id="links" aria-label="Ana menü">
+          <a href="./">Ana sayfa</a><a href="kurulum.html" aria-current="page">Kurulum</a
+          ><a href="./#goruntuler">Galeri</a><a href="./#sorular">Sık sorulanlar</a>
+        </nav>
+        <div class="tools">
+          <div class="sound">
+            <button type="button" id="sound" aria-label="Müzik" title="Müziği aç" aria-pressed="false">
+              <svg class="icon music" aria-hidden="true" viewBox="0 0 24 24">
+                <path
+                  d="M9 17V5l12-3v12M9 9l12-3M9 17a3.5 2.8 0 1 1-7 0 3.5 2.8 0 0 1 7 0Zm12-3a3.5 2.8 0 1 1-7 0 3.5 2.8 0 0 1 7 0Z"
+                /></svg
+              ><span>Müzik</span>
+            </button>
+            <label class="volume"
+              >Ses düzeyi<input type="range" min="0" max="100" value="45" id="volume" /><output for="volume"
+                >45%</output
+              ></label
+            >
+          </div>
+          <button class="square" id="theme" aria-label="Açık temaya geç" title="Açık temaya geç">
+            <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"
+              /></svg
+            ><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z" />
+            </svg>
+          </button>
+          <a
+            class="square github"
+            href="https://github.com/harunsins/zelda-oot-turkce-yama"
+            aria-label="GitHub"
+            title="GitHub"
+            ><img src="assets/github-mark.png" width="23" height="23" alt=""
+          /></a>
+          <button
+            type="button"
+            class="square"
+            id="menu"
+            aria-label="Menü"
+            aria-expanded="false"
+            aria-controls="links"
+          >
+            <svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 5h18M3 12h18M3 19h18" /></svg
+            ><svg class="icon close" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M6 6l12 12M6 18 18 6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <audio src="assets/kokiri-ambience.mp3" preload="none" loop></audio>
+    <main id="icerik">
+      <section class="wrap guide" id="kurulum">
+        <div class="guide-head">
+          <div>
+            <h1>Kurulum rehberi</h1>
+            <p>Ocarina of Time <b>·</b> Switch 2 <b>·</b> Oyun sürümü <strong>2.0.0</strong></p>
+          </div>
+          <a class="button primary" href="downloads/Zelda_OOT_Turkce_Yama_v1.1.zip" download
+            ><svg class="icon down" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" /></svg
+            >Yamayı indir</a
+          >
+        </div>
+        <div class="walk">
+          <ol class="chapters">
+            <li>
+              <h2>
+                <button type="button"><span>1</span>Arşivi çıkarın</button>
+              </h2>
+              <p>
+                Oyunu kapatın. İndirdiğiniz ZIP dosyasına sağ tıklayıp
+                <strong>Tümünü ayıkla</strong> seçeneğini kullanın. Çıkan dosyalar arasında
+                <code>TurkceYama</code> klasörünü bulun.
+              </p>
+            </li>
+            <li>
+              <h2>
+                <button type="button"><span>2</span>Mod klasörünü açın</button>
+              </h2>
+              <p>
+                Emülatörün oyun listesinde <strong>Ocarina of Time</strong> üzerine sağ tıklayın.
+                <strong>Open Mod Data Location</strong> seçeneğiyle mod klasörünü açın. Menü adı emülatöre
+                göre değişebilir.
+              </p>
+            </li>
+            <li>
+              <h2>
+                <button type="button"><span>3</span>TurkceYama klasörünü kopyalayın</button>
+              </h2>
+              <p>
+                Eski yamayı yedeklemek için mod dizininin dışına taşıyın. Ardından yeni
+                <code>TurkceYama</code> klasörünü tüm içeriğiyle birlikte açtığınız mod klasörüne kopyalayın.
+              </p>
+            </li>
+            <li>
+              <h2>
+                <button type="button"><span>4</span>Yamayı etkinleştirin</button>
+              </h2>
+              <p>
+                Oyuna tekrar sağ tıklayıp <strong>Configure Game</strong> seçeneğini açın.
+                <strong>Mods</strong> bölümünde <strong>TurkceYama</strong> kutusunu işaretleyin ve ayarları
+                kaydedin.
+              </p>
+            </li>
+            <li>
+              <h2>
+                <button type="button"><span>5</span>Oyun dilini seçin</button>
+              </h2>
+              <p>
+                Oyun dilini <strong>American English</strong> (Amerikan İngilizcesi) olarak ayarlayın. Oyunu
+                açtığınızda ana menüde <strong>Yeni Oyun</strong> yazıyorsa kurulum tamamdır.
+              </p>
+            </li>
+          </ol>
+          <div class="preview" hidden>
+            <div class="stage" aria-hidden="true">
+              <div class="scene">
+                <div class="window">
+                  <div class="titlebar">Dosya Gezgini</div>
+                  <div class="file">
+                    <svg class="icon package" aria-hidden="true" viewBox="0 0 24 24">
+                      <path d="M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5" />
+                    </svg>
+                    Zelda_OOT_Turkce_Yama_v1.1.zip
+                  </div>
+                  <div class="option">Tümünü ayıkla…</div>
+                  <div class="file">
+                    <svg class="icon folder" aria-hidden="true" viewBox="0 0 24 24">
+                      <path d="M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2ZM2 10h20" />
+                    </svg>
+                    TurkceYama
+                  </div>
+                </div>
+              </div>
+              <div class="scene">
+                <div class="window">
+                  <div class="titlebar">Oyun listesi</div>
+                  <div class="file">
+                    <img width="66" height="49" src="assets/zelda-ocarina-of-time-logo.png" alt="" />Ocarina
+                    of Time
+                  </div>
+                  <div class="choice">Configure Game…</div>
+                  <div class="option">Open Mod Data Location</div>
+                </div>
+              </div>
+              <div class="scene">
+                <div class="window">
+                  <div class="titlebar">Dosya Gezgini</div>
+                  <div class="move">
+                    <div>Çıkarılan dosyalar</div>
+                    <div>Mod klasörü</div>
+                    <div class="moving">
+                      <svg class="icon folder" aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2ZM2 10h20" /></svg
+                      >TurkceYama
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="scene">
+                <div class="window">
+                  <div class="titlebar">Configure Game</div>
+                  <div class="tabs">General <strong>Mods</strong> Graphics</div>
+                  <div class="file">
+                    <span class="tick"
+                      ><svg class="icon check" aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M4 12l5 5L20 6" /></svg></span
+                    >TurkceYama
+                  </div>
+                  <div class="save">Save</div>
+                </div>
+              </div>
+              <div class="scene"><img width="1600" height="900" src="assets/01-ana-menu.webp" alt="" /></div>
+            </div>
+            <div class="playback">
+              <span aria-live="polite" id="position"></span
+              ><button type="button" class="square" id="back" aria-label="Önceki adım" title="Önceki adım">
+                <svg class="icon left" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M15 5l-7 7 7 7" />
+                </svg></button
+              ><button id="play" type="button">
+                <svg class="icon play" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" /></svg
+                ><svg class="icon pause" aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M8 5v14m8-14v14" /></svg
+                ><span>Oynat</span></button
+              ><button
+                type="button"
+                class="square"
+                id="forward"
+                aria-label="Sonraki adım"
+                title="Sonraki adım"
+              >
+                <svg class="icon right" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="path">
+          <div>
+            <h2>Klasör yapısını kontrol edin</h2>
+            <p>
+              <code>TurkceYama</code> klasörünü açtığınızda doğrudan <code>romfs</code> klasörünü
+              görmelisiniz.
+            </p>
+          </div>
+          <div class="directory">
+            <code>0400486024DEC000/<wbr />TurkceYama/<wbr />romfs</code
+            ><button
+              type="button"
+              class="square"
+              id="copy"
+              aria-label="Klasör yolunu kopyala"
+              title="Klasör yolunu kopyala"
+            >
+              <svg class="icon copy" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M8 8h12v13H8ZM4 16V3h11" />
+              </svg></button
+            ><span role="status"></span>
+          </div>
+        </div>
+        <div class="more">
+          <a href="./#sorular" class="textlink"
+            >Sık sorulanlar
+            <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M5 12h14m-6-6 6 6-6 6" /></svg></a
+          ><a href="KURULUM.txt" download class="textlink"
+            ><svg class="icon down" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" /></svg
+            >Rehberi indir (TXT)</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap bottom">
+        <div>
+          <svg class="crest" aria-hidden="true" viewBox="0 0 36 32">
+            <path fill="currentColor" d="M18 0 27 15.6H9ZM9 16.4l9 15.5H0Zm18 0 9 15.5H18Z" /></svg
+          ><span>Türkçe çeviri · <strong>HarunSins</strong></span>
+        </div>
+        <div>
+          <a href="https://github.com/harunsins/zelda-oot-turkce-yama">GitHub</a
+          ><a href="https://gamebanana.com/mods/740265">GameBanana</a
+          ><a class="square" href="#ust" aria-label="Başa dön"
+            ><svg class="icon top" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 20V4m-7 7 7-7 7 7" /></svg
+          ></a>
+        </div>
+      </div>
+      <p class="wrap">
+        Bağımsız bir hayran çevirisidir. Nintendo ile bağlantısı yoktur. Paket oyun veya emülatör içermez.
+      </p>
+    </footer>
+  </body>
+</html>

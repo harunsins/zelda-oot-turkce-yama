@@ -1,18 +1,29 @@
-# Türkçe Yama | Kurulum
+# Ocarina of Time Türkçe Yama · Kurulum
 
-**The Legend of Zelda: Ocarina of Time**
+[**Yamayı indir (v1.1)**](https://harunsins.github.io/zelda-oot-turkce-yama/downloads/Zelda_OOT_Turkce_Yama_v1.1.zip) · [Görsel rehberi aç](https://harunsins.github.io/zelda-oot-turkce-yama/kurulum.html) · [Düz metin](KURULUM.txt)
 
-- Türkçe yama: **v1.1**
-- Uyumlu oyun sürümü: **2.0.0**
-- Oyun dili: **American English**
+Bu rehber, oyunun **Switch 2** sürümünü emülatörde oynayanlar içindir. Başlamadan önce oyun sürümünün **2.0.0**, oyun kimliğinin `0400486024DEC000` olduğunu kontrol edin. Menü adları emülatöre göre değişebilir.
 
-1. [**Yamayı indir (ZIP)**](downloads/Zelda_OOT_Turkce_Yama_v1.1.zip).
-2. ZIP arşivinden `TurkceYama` klasörünü çıkar.
-3. Oyun kapalıyken emülatörde oyunun mod dizinini aç.
-4. Eski Türkçe yama varsa yedekleyip mod dizininden kaldır.
-5. `TurkceYama` klasörünü mod dizinine kopyala. Klasör düzeni `0400486024DEC000/TurkceYama/romfs` olmalıdır.
-6. Yama modunu etkinleştir, oyun dilini **American English** olarak ayarla ve oyunu başlat.
+## İlk kurulum
 
-**Kaldırma:** Oyun kapalıyken `TurkceYama` klasörünü mod dizininden çıkar.
+1. **Arşivi çıkarın.** Oyun kapalıyken ZIP dosyasını çıkarın. İçindeki `TurkceYama` klasörünü bulun.
+2. **Mod klasörünü açın.** Emülatörün oyun listesinde Ocarina of Time’a sağ tıklayıp **Open Mod Data Location** seçeneğini kullanın.
+3. **Klasörü kopyalayın.** `TurkceYama` klasörünü içeriğiyle birlikte açılan dizine kopyalayın. Önceki sürüm yüklüyse önce aşağıdaki güncelleme adımını uygulayın.
+4. **Yamayı etkinleştirin.** Oyuna tekrar sağ tıklayıp **Configure Game → Mods** bölümünde **TurkceYama** kutusunu işaretleyin. Ayarları kaydedin.
+5. **Dili seçin.** Oyun dilini **American English** (Amerikan İngilizcesi) olarak ayarlayıp oyunu başlatın. Ana menüde **Yeni Oyun** yazıyorsa kurulum tamamdır.
 
-**Not:** Oyun ve emülatör pakete dahil değildir. Bu, Nintendo tarafından hazırlanmış veya onaylanmış bir yama değildir.
+## Oyun İngilizce açılıyorsa
+
+- **Klasör yolunu kontrol edin.** Doğru sıra `0400486024DEC000/TurkceYama/romfs` şeklindedir. İç içe iki `TurkceYama` klasörü varsa yalnızca içinde `romfs` bulunan klasörü mod dizinine taşıyın.
+- **Dil ayarını kontrol edin.** Yama, Amerikan İngilizcesi metinlerini değiştirir. Dil listesinde Türkçe görünmez. **American English** seçili kalmalıdır.
+- **Mod listesini kontrol edin.** Yamanın etkin olduğundan emin olun. Aynı metinleri değiştiren başka bir mod varsa geçici olarak devre dışı bırakıp oyunu yeniden başlatın.
+
+## Güncelleme
+
+Oyunu kapatın. Eski `TurkceYama` klasörünü yedeklemek için mod dizininin dışına taşıyın. Yeni klasörü yerine kopyalayıp yamayı etkinleştirin.
+
+## Kaldırma
+
+Oyunu kapatın ve **Mods** bölümünde **TurkceYama** işaretini kaldırın. Dosyaları da kaldırmak isterseniz yalnızca `TurkceYama` klasörünü mod dizininden çıkarın.
+
+[Proje sayfasına dön](README.md)
