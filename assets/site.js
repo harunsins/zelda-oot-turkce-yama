@@ -61,16 +61,18 @@
     save("zelda-music-volume", volume.value);
   });
   function reflectAudio() {
-    sound.setAttribute("aria-pressed", !audio.paused);
-    sound.title = audio.paused ? "Müziği aç" : "Müziği durdur";
+    sound.setAttribute("aria-pressed", !audio.paused && audio.volume > 0 && !audio.muted);
+    sound.title = sound.getAttribute("aria-pressed") === "true" ? "Müziği durdur" : "Müziği aç";
   }
   audio.addEventListener("playing", reflectAudio);
   audio.addEventListener("pause", reflectAudio);
+  audio.addEventListener("volumechange", reflectAudio);
   sound.addEventListener("click", async () => {
-    if (!audio.paused) {
+    if (!audio.paused && audio.volume > 0 && !audio.muted) {
       audio.pause();
       return;
     }
+    audio.muted = false;
     if (!audio.volume) {
       volume.value = 45;
       setVolume();

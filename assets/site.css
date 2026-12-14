@@ -225,6 +225,7 @@ a.square:hover {
 [data-theme="light"] .github img {
   filter: brightness(0);
 }
+#sound[aria-pressed="true"] .mute-line,
 #menu,
 .moon,
 [data-theme="light"] .sun,
@@ -705,7 +706,6 @@ footer p.wrap {
   .tools {
     gap: 0;
   }
-  .github,
   #sound span,
   #sound:after {
     display: none;
@@ -847,7 +847,18 @@ footer p.wrap {
     font-size: 15px;
   }
   .volume {
-    right: -85px;
+    right: -144px;
+  }
+}
+@media (max-width: 410px) {
+  .tools .square,
+  #sound {
+    width: 37px;
+  }
+}
+@media (max-width: 370px) {
+  .bar .brand {
+    font-size: 0;
   }
 }
 @media (max-width: 365px) {
@@ -873,10 +884,6 @@ footer p.wrap {
   }
   .brand {
     font-size: 16px;
-  }
-  .tools .square,
-  #sound {
-    width: 37px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

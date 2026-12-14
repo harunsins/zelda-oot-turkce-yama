@@ -41,8 +41,8 @@
       } catch {}
     </script>
     <link rel="preload" href="assets/fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/site.css?v=1214" />
-    <script defer src="assets/site.js?v=1214"></script>
+    <link rel="stylesheet" href="assets/site.css?v=1214b" />
+    <script defer src="assets/site.js?v=1214b"></script>
     <link rel="stylesheet" href="assets/guide.css?v=1214" />
     <script defer src="assets/guide.js?v=1214"></script>
     <noscript
@@ -88,7 +88,11 @@
               <svg class="icon music" aria-hidden="true" viewBox="0 0 24 24">
                 <path
                   d="M9 17V5l12-3v12M9 9l12-3M9 17a3.5 2.8 0 1 1-7 0 3.5 2.8 0 0 1 7 0Zm12-3a3.5 2.8 0 1 1-7 0 3.5 2.8 0 0 1 7 0Z"
-                /></svg
+                />
+                <g class="mute-line">
+                  <path d="M3 3L21 21" stroke="var(--bar)" stroke-width="5" />
+                  <path d="M3 3L21 21" stroke-width="2.3" />
+                </g></svg
               ><span>Müzik</span>
             </button>
             <label class="volume"
@@ -113,6 +117,14 @@
             title="GitHub"
             ><img src="assets/github-mark.png" width="23" height="23" alt=""
           /></a>
+          <a
+            class="square gamebanana"
+            href="https://gamebanana.com/mods/740265"
+            aria-label="GameBanana"
+            title="GameBanana"
+          >
+            <img src="assets/gamebanana-mark.png" width="36" height="36" alt="" />
+          </a>
           <button
             type="button"
             class="square"
