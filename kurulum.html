@@ -41,11 +41,11 @@
       } catch {}
     </script>
     <link rel="preload" href="assets/fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/site.css?v=1216" />
-    <script defer src="assets/site.js?v=1216"></script>
-    <link rel="stylesheet" href="assets/guide.css?v=1216" />
-    <script defer src="assets/guide.js?v=1216"></script>
-    <script defer src="assets/vendor/tactile-glass.js"></script>
+    <link rel="stylesheet" href="assets/site.css?v=1216c" />
+    <script defer src="assets/site.js?v=1216c"></script>
+    <link rel="stylesheet" href="assets/guide.css?v=1216c" />
+    <script defer src="assets/guide.js?v=1216c"></script>
+    <script defer src="assets/vendor/tactile-glass.js?v=1216c"></script>
     <noscript
       ><style>
         .bar {
@@ -170,28 +170,22 @@
                 <button type="button"><span>1</span>Arşivi çıkarın</button>
               </h2>
               <p>
-                Oyunu kapatın. İndirdiğiniz ZIP dosyasına sağ tıklayıp
-                <strong>Tümünü ayıkla</strong> seçeneğini kullanın. Çıkan dosyalar arasında
-                <code>TurkceYama</code> klasörünü bulun.
+                Oyunu kapatın. ZIP dosyasına sağ tıklayıp <strong>Tümünü ayıkla</strong> seçeneğini kullanın.
               </p>
             </li>
             <li>
               <h2>
                 <button type="button"><span>2</span>Mod klasörünü açın</button>
               </h2>
-              <p>
-                Emülatörün oyun listesinde <strong>Ocarina of Time</strong> üzerine sağ tıklayın.
-                <strong>Open Mod Data Location</strong> seçeneğiyle mod klasörünü açın. Menü adı emülatöre
-                göre değişebilir.
-              </p>
+              <p>Emülatörde oyuna sağ tıklayın. <strong>Open Mod Data Location</strong> seçeneğini açın.</p>
             </li>
             <li>
               <h2>
-                <button type="button"><span>3</span>TurkceYama klasörünü kopyalayın</button>
+                <button type="button"><span>3</span>Yamayı kopyalayın</button>
               </h2>
               <p>
-                Eski yamayı yedeklemek için mod dizininin dışına taşıyın. Ardından yeni
-                <code>TurkceYama</code> klasörünü tüm içeriğiyle birlikte açtığınız mod klasörüne kopyalayın.
+                Eski yamayı başka bir yere taşıyın. Yeni <strong>TurkceYama</strong> klasörünü mod dizinine
+                kopyalayın.
               </p>
             </li>
             <li>
@@ -199,9 +193,8 @@
                 <button type="button"><span>4</span>Yamayı etkinleştirin</button>
               </h2>
               <p>
-                Oyuna tekrar sağ tıklayıp <strong>Configure Game</strong> seçeneğini açın.
-                <strong>Mods</strong> bölümünde <strong>TurkceYama</strong> kutusunu işaretleyin ve ayarları
-                kaydedin.
+                <strong>Configure Game → Mods</strong> bölümünde <strong>TurkceYama</strong> kutusunu
+                işaretleyip kaydedin.
               </p>
             </li>
             <li>
@@ -209,84 +202,144 @@
                 <button type="button"><span>5</span>Oyun dilini seçin</button>
               </h2>
               <p>
-                Oyun dilini <strong>American English</strong> (Amerikan İngilizcesi) olarak ayarlayın. Oyunu
-                açtığınızda ana menüde <strong>Yeni Oyun</strong> yazıyorsa kurulum tamamdır.
+                <strong>American English</strong> seçip oyunu başlatın. Menüde
+                <strong>Yeni Oyun</strong> yazıyorsa yama çalışıyor.
               </p>
             </li>
           </ol>
           <div class="preview" hidden>
             <div class="stage" aria-hidden="true">
-              <div class="scene">
-                <div class="window">
-                  <div class="titlebar">Dosya Gezgini</div>
-                  <div class="file">
-                    <svg
-                      class="icon relic"
-                      aria-hidden="true"
-                      viewBox="0 0 48 48"
+              <svg class="symbols" width="0" height="0">
+                <defs>
+                  <symbol id="folder" viewBox="0 0 64 54">
+                    <path
+                      d="M3 11Q3 6 8 6H24L31 12H56Q61 12 61 17V44Q61 49 56 49H8Q3 49 3 44Z"
+                      fill="#bc843c"
+                    />
+                    <path d="M7 17H57V40H7Z" fill="#fff3cd" />
+                    <path d="M1 22Q1 19 5 19H59Q63 19 63 22L60 46Q60 50 55 50H9Q4 50 4 46Z" fill="#efbc5c" />
+                    <path d="M5 21H59" stroke="#ffe7a2" stroke-width="2" />
+                  </symbol>
+                  <symbol id="done" viewBox="0 0 24 24">
+                    <path
+                      d="m5 12 5 5L20 6"
+                      fill="none"
                       stroke="currentColor"
-                      stroke-width="1.25"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
                       stroke-linejoin="round"
-                    >
-                      <path d="M4 23v-6q1-8 9-8h22q8 0 9 8v6ZM4 26h40v13H4Z" fill="#844a22" />
-                      <path fill="#e2aa59" d="M9 10h5v29H9zm25 0h5v29h-5z" />
-                      <path d="M4 22h40v4H4z" fill="#d1a462" />
-                      <rect x="19" y="19" width="10" height="12" rx="2" fill="#ffe2a1" />
-                      <path stroke="#523318" stroke-width="3" d="M24 23v4" />
-                    </svg>
-                    Zelda_OOT_Turkce_Yama_v1.1.zip
+                    />
+                  </symbol>
+                </defs>
+              </svg>
+              <div class="scene unpack">
+                <div class="window">
+                  <div class="titlebar">İndirilenler</div>
+                  <div class="file source">
+                    <svg class="folder" viewBox="0 0 64 54">
+                      <use href="#folder" />
+                      <path d="M32 13v21" stroke="#62421b" stroke-dasharray="3 2" stroke-width="5" />
+                      <rect x="28" y="33" width="8" height="8" fill="#845922" /></svg
+                    ><span>Zelda_OOT_Turkce_Yama_v1.1.zip</span>
                   </div>
-                  <div class="option">Tümünü ayıkla…</div>
-                  <div class="file">
-                    <svg class="icon folder" aria-hidden="true" viewBox="0 0 24 24">
-                      <path d="M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2ZM2 10h20" />
-                    </svg>
-                    TurkceYama
+                  <div class="file result">
+                    <svg class="folder" viewBox="0 0 64 54"><use href="#folder" /></svg>TurkceYama
+                    <svg class="done" viewBox="0 0 24 24"><use href="#done" /></svg>
+                  </div>
+                  <div class="options-list">
+                    <div>Aç</div>
+                    <div class="option">Tümünü ayıkla…</div>
                   </div>
                 </div>
               </div>
-              <div class="scene">
+              <div class="scene locate">
                 <div class="window">
                   <div class="titlebar">Oyun listesi</div>
-                  <div class="file">
+                  <div class="file source">
                     <img width="66" height="49" src="assets/zelda-ocarina-of-time-logo.png" alt="" />Ocarina
                     of Time
                   </div>
-                  <div class="choice">Configure Game…</div>
-                  <div class="option">Open Mod Data Location</div>
+                  <div class="options-list">
+                    <div>Configure Game…</div>
+                    <div class="option">Open Mod Data Location</div>
+                  </div>
+                  <div class="file result">
+                    <svg class="folder" viewBox="0 0 64 54"><use href="#folder" /></svg>0400486024DEC000
+                  </div>
                 </div>
               </div>
-              <div class="scene">
+              <div class="scene transfer">
                 <div class="window">
                   <div class="titlebar">Dosya Gezgini</div>
-                  <div class="move">
-                    <div>Çıkarılan dosyalar</div>
-                    <div>Mod klasörü</div>
-                    <div class="moving">
-                      <svg class="icon folder" aria-hidden="true" viewBox="0 0 24 24">
-                        <path d="M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2ZM2 10h20" /></svg
-                      >TurkceYama
+                  <div class="panes">
+                    <div class="pane">
+                      <b>Çıkarılan dosyalar</b>
+                      <div class="origin">
+                        <svg class="folder" viewBox="0 0 64 54"><use href="#folder" /></svg>TurkceYama
+                      </div>
+                    </div>
+                    <div class="pane target">
+                      <b>Mod klasörü</b>
+                      <div class="destination">
+                        <svg class="folder" viewBox="0 0 64 54"><use href="#folder" /></svg>TurkceYama
+                      </div>
+                    </div>
+                    <div class="parcel">
+                      <svg class="folder" viewBox="0 0 64 54"><use href="#folder" /></svg>TurkceYama
                     </div>
                   </div>
+                  <div class="result copy-result">
+                    <svg class="done" viewBox="0 0 24 24"><use href="#done" /></svg> Klasör kopyalandı
+                  </div>
                 </div>
               </div>
-              <div class="scene">
+              <div class="scene enable">
                 <div class="window">
                   <div class="titlebar">Configure Game</div>
-                  <div class="tabs">General <strong>Mods</strong> Graphics</div>
-                  <div class="file">
+                  <div class="tabs">General <b>Mods</b> Graphics</div>
+                  <div class="mod">
                     <span class="tick"
-                      ><svg class="icon check" aria-hidden="true" viewBox="0 0 24 24">
-                        <path d="M4 12l5 5L20 6" /></svg></span
+                      ><svg viewBox="0 0 24 24"><use href="#done" /></svg></span
                     >TurkceYama
                   </div>
-                  <div class="save">Save</div>
+                  <div class="save-row">
+                    <span class="result">Kaydedildi</span><span class="save">Save</span>
+                  </div>
                 </div>
               </div>
-              <div class="scene"><img width="1600" height="900" src="assets/01-ana-menu.webp" alt="" /></div>
+              <div class="scene language">
+                <div class="window">
+                  <div class="titlebar">Oyun dili</div>
+                  <div class="dialect">
+                    <span>American English</span
+                    ><svg class="done" viewBox="0 0 24 24"><use href="#done" /></svg>
+                  </div>
+                  <div class="start">Oyunu başlat</div>
+                </div>
+                <div class="finish">
+                  <img src="assets/01-ana-menu.webp" width="1600" height="900" alt="" />
+                  <div>
+                    <svg class="done" viewBox="0 0 24 24"><use href="#done" /></svg>Türkçe yama etkin
+                  </div>
+                </div>
+              </div>
+              <div class="pointer">
+                <i></i
+                ><svg viewBox="0 0 26 32">
+                  <path
+                    d="M3 2 23 19H14L19 28 14 30 9 20 3 26Z"
+                    fill="#fff8d8"
+                    stroke="#262113"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
             </div>
+            <div class="timeline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
             <div class="playback">
-              <span aria-live="polite" id="position"></span
+              <span id="position"></span
               ><button type="button" class="square" id="back" aria-label="Önceki adım" title="Önceki adım">
                 <svg class="icon left" aria-hidden="true" viewBox="0 0 24 24">
                   <path d="M15 5l-7 7 7 7" />

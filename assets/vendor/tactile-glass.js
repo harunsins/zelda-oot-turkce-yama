@@ -793,7 +793,9 @@
       return;
     }
     vec2 screenPx = v_uv * u_resolution;
-    fragColor = renderGlassLens(screenPx, u_rect, u_radius);
+    vec4 lens = renderGlassLens(screenPx, u_rect, u_radius);
+    float light = dot(lens.rgb, vec3(0.2126, 0.7152, 0.0722));
+    fragColor = vec4(vec3(1.0, 0.825, 0.49) * light, lens.a);
   }
 `;
   function compileShader(gl, type, src) {
@@ -1407,7 +1409,7 @@
   var reduced = matchMedia("(prefers-reduced-motion: reduce)");
   if (!reduced.matches && window.WebGL2RenderingContext && window.ResizeObserver && window.IntersectionObserver) {
     const engine = new SharedCausticEngine();
-    const nodes = document.querySelectorAll(".button, nav [aria-current], #theme, .gallery-controls button, #play");
+    const nodes = document.querySelectorAll(".button, nav [aria-current], #theme, #play");
     nodes.forEach((host, index) => {
       const canvas = document.createElement("canvas");
       const ctx = canvas.getContext("2d");
@@ -1417,14 +1419,14 @@
       host.prepend(canvas);
       const options = {
         ...host.matches("nav a") ? TABS_DEFAULT_PARAMS : BUTTON_DEFAULT_PARAMS,
-        dispersion: 60,
-        sheen: 18,
-        fluidBright: 29,
-        fluidSpeed: 43,
-        hoverBright: 150,
+        dispersion: 0,
+        sheen: 12,
+        fluidBright: 14,
+        fluidSpeed: 21,
+        hoverBright: 68,
         frost: 0,
-        rim: 27,
-        clickWave: 70,
+        rim: 18,
+        clickWave: 34,
         lightTrack: 85
       };
       const instance = {

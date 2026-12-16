@@ -96,7 +96,7 @@
     const glow = document.createElement("div");
     glow.className = "fireflies";
     glow.setAttribute("aria-hidden", "true");
-    for (let n = 0; n < 26; n++) {
+    for (let n = 0; n < 12; n++) {
       const light = document.createElement("i");
       light.style.cssText =
         "left:" +
@@ -150,30 +150,8 @@
     }
   });
 
-  const rail = $(".rail");
-  if (!rail) return;
-  const shots = [...rail.children];
-  const motion = calm;
-  const prev = $("#prev"),
-    next = $("#next");
-  rail.classList.add("ready");
-  $(".gallery-controls").hidden = false;
-  const stride = () => shots[1].offsetLeft - shots[0].offsetLeft;
-  function updateGallery() {
-    const start = Math.round(rail.scrollLeft / stride());
-    const end = Math.min(shots.length, start + Math.round(rail.clientWidth / stride()));
-    prev.disabled = start === 0;
-    next.disabled = end === shots.length;
-    $("#count").textContent = (end === start + 1 ? end : start + 1 + "–" + end) + " / " + shots.length;
-  }
-  function shift(direction) {
-    rail.scrollBy({ left: stride() * direction, behavior: motion.matches ? "instant" : "smooth" });
-  }
-  prev.addEventListener("click", () => shift(-1));
-  next.addEventListener("click", () => shift(1));
-  rail.addEventListener("scroll", updateGallery, { passive: true });
-  window.addEventListener("resize", updateGallery);
-  updateGallery();
+  const shots = [...document.querySelectorAll(".gallery .shot")];
+  if (!shots.length) return;
 
   const box = $("dialog"),
     image = $("dialog img");
