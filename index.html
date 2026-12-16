@@ -41,9 +41,10 @@
       } catch {}
     </script>
     <link rel="preload" href="assets/fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/site.css?v=1214b" />
-    <script defer src="assets/site.js?v=1214b"></script>
-    <link rel="preload" as="image" href="assets/orman.webp" />
+    <link rel="stylesheet" href="assets/site.css?v=1216" />
+    <script defer src="assets/site.js?v=1216"></script>
+
+    <script defer src="assets/vendor/tactile-glass.js"></script>
     <noscript
       ><style>
         .bar {
@@ -68,11 +69,11 @@
       </style></noscript
     >
   </head>
-  <body id="ust">
+  <body id="ust" class="home">
     <a class="skip" href="#icerik">İçeriğe geç</a>
     <header>
       <div class="wrap bar">
-        <a class="brand" href="./"
+        <a class="brand" href="./" aria-label="Ocarina of Time"
           ><svg class="crest" aria-hidden="true" viewBox="0 0 36 32">
             <path fill="currentColor" d="M18 0 27 15.6H9ZM9 16.4l9 15.5H0Zm18 0 9 15.5H18Z" /></svg
           >Ocarina of Time</a
@@ -100,7 +101,13 @@
               ></label
             >
           </div>
-          <button class="square" id="theme" aria-label="Açık temaya geç" title="Açık temaya geç">
+          <button
+            class="square"
+            id="theme"
+            data-ec-theme-toggle
+            aria-label="Açık temaya geç"
+            title="Açık temaya geç"
+          >
             <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24">
               <path
                 d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"
@@ -154,7 +161,16 @@
               fetchpriority="high"
               alt="The Legend of Zelda: Ocarina of Time"
             />
-            <h1><span>Türkçe Yama</span></h1>
+            <h1>
+              <svg aria-hidden="true" viewBox="0 0 92 20" fill="none" stroke="currentColor">
+                <path d="M0 10h75M46 10l10-4h10l10 4-10 4H56L46 10Zm27 0 8-5 8 5-8 5Z" />
+                <path fill="currentColor" d="m81 8 3 2-3 2-3-2zM38 10l6-3 6 3-6 3Z" /></svg
+              ><span>Türkçe Yama</span
+              ><svg aria-hidden="true" viewBox="0 0 92 20" fill="none" stroke="currentColor">
+                <path d="M0 10h75M46 10l10-4h10l10 4-10 4H56L46 10Zm27 0 8-5 8 5-8 5Z" />
+                <path fill="currentColor" d="m81 8 3 2-3 2-3-2zM38 10l6-3 6 3-6 3Z" />
+              </svg>
+            </h1>
             <p>Menüler, eşya açıklamaları ve diyaloglar Türkçe.</p>
             <div class="actions" id="kurulum">
               <a class="button primary" href="downloads/Zelda_OOT_Turkce_Yama_v1.1.zip" download
@@ -173,36 +189,79 @@
       <dl class="facts wrap" aria-label="Yama bilgileri">
         <div>
           <dt>
-            <svg class="icon tag" aria-hidden="true" viewBox="0 0 24 24">
-              <path
-                d="M3 3h9l9 9a1 1 0 0 1 0 1.5L13.5 21a1 1 0 0 1-1.5 0l-9-9ZM9 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"
-              /></svg
+            <svg
+              class="icon relic"
+              aria-hidden="true"
+              viewBox="0 0 48 48"
+              stroke="currentColor"
+              stroke-width="1.25"
+              stroke-linejoin="round"
+            >
+              <path fill="#00764d" d="M24 2 38 14v20L24 46 10 34V14Z" />
+              <path fill="#69ffbb" d="M24 2 38 14l-7 3H17l-7-3Z" />
+              <path fill="#0fb782" d="M10 14 17 17v14l-7 3Z" />
+              <path fill="#004e43" d="M31 17 38 14v20l-7-3Z" />
+              <path fill="#51e590" d="m10 34 7-3 7 15Z" />
+              <path fill="#03d388" d="m24 9 7 8v14l-7 8-7-8V17Z" />
+              <path stroke="#e1ffe7" d="m10 14 7 3v14m0-14 7-8m0-7V0" fill="none" /></svg
             >Yama sürümü
           </dt>
           <dd>v1.1</dd>
         </div>
         <div>
           <dt>
-            <svg class="icon package" aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5" /></svg
+            <svg
+              class="icon relic"
+              aria-hidden="true"
+              viewBox="0 0 48 48"
+              stroke="currentColor"
+              stroke-width="1.25"
+              stroke-linejoin="round"
+            >
+              <path d="M4 23v-6q1-8 9-8h22q8 0 9 8v6ZM4 26h40v13H4Z" fill="#844a22" />
+              <path fill="#e2aa59" d="M9 10h5v29H9zm25 0h5v29h-5z" />
+              <path d="M4 22h40v4H4z" fill="#d1a462" />
+              <rect x="19" y="19" width="10" height="12" rx="2" fill="#ffe2a1" />
+              <path stroke="#523318" stroke-width="3" d="M24 23v4" /></svg
             >Dosya
           </dt>
           <dd>ZIP · 3,67 MB</dd>
         </div>
         <div>
           <dt>
-            <svg class="icon game" aria-hidden="true" viewBox="0 0 24 24">
+            <svg
+              class="icon relic"
+              aria-hidden="true"
+              viewBox="0 0 48 48"
+              stroke="currentColor"
+              stroke-width="1.25"
+              stroke-linejoin="round"
+            >
+              <path fill="#a8bdc8" d="M24 3q8 6 18 7l-2 17q-2 10-16 18Q10 37 8 27L6 10Q16 9 24 3Z" />
               <path
-                d="M8 6h8c3-1 5 2 6 10 .4 4-2 5-5 1l-1-1H8l-1 1c-3 4-5.4 3-5-1C3 8 5 5 8 6ZM6 11h4m-2-2v4m7-1h.1m2-2h.1"
-              /></svg
+                d="M24 8q7 5 14 6l-2 13q-2 7-12 13-10-6-12-13l-2-13q7-1 14-6Z"
+                fill="#16548b"
+                stroke="#132942"
+              />
+              <path fill="#ffdd7d" stroke="none" d="m24 12 4 7h-8zm-4 7 4 7h-8zm8 0 4 7h-8Z" />
+              <path d="m16 28 8 5 8-5-8 9Z" fill="#ef6747" stroke="none" /></svg
             >Oyun sürümü
           </dt>
           <dd>Switch 2 · 2.0.0</dd>
         </div>
         <div>
           <dt>
-            <svg class="icon language" aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M2 5h12m-6-3v3m4 0Q10 13 3 16M5 8q2 4 6 6m0 7 5-12h1l5 12m-9-4h7" /></svg
+            <svg
+              class="icon relic"
+              aria-hidden="true"
+              viewBox="0 0 48 48"
+              stroke="currentColor"
+              stroke-width="1.25"
+              stroke-linejoin="round"
+            >
+              <path fill="#36878d" d="M5 8h38v25H26L14 42v-9H5Z" />
+              <path d="M10 13h28v15H10Z" fill="#0a444b" stroke="#8bdccf" />
+              <path stroke="#ffedba" stroke-width="3" d="M16 21h1m6 0h1m6 0h1" /></svg
             >Oyun dili
           </dt>
           <dd>American English</dd>

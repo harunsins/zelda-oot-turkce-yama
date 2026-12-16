@@ -38,21 +38,29 @@
   margin-block: 36px 48px;
   display: grid;
   align-items: start;
-  gap: 5%;
-  grid-template-columns: 44% 51%;
+  gap: 3%;
+  grid-template-columns: 46% 51%;
 }
 .walk:not(.ready) {
   display: block;
 }
 .chapters {
+  background: var(--glass);
+  border-radius: 21px;
+  box-shadow: var(--shine);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(16px);
   list-style: none;
-  padding: 0;
+  padding: 0 20px;
 }
 .chapters li {
   border-top: 1px solid var(--line);
 }
+.chapters li:first-child {
+  border-top: none;
+}
 .chapters li:last-child {
-  border-bottom: 1px solid var(--line);
+  border-bottom: none;
 }
 .chapters button {
   width: 100%;
@@ -90,14 +98,14 @@ strong {
 .preview {
   min-width: 0;
   background: var(--panel);
-  border-radius: 8px;
+  border-radius: 23px;
   overflow: hidden;
   border: 1px solid var(--line);
 }
 .stage {
   background:
     linear-gradient(#041b1f66, #041b1f7d),
-    url(orman.webp) 83% center/cover;
+    var(--forest) center/cover;
 }
 .scene {
   width: 100%;
@@ -120,7 +128,7 @@ strong {
   color: #f5f8fc;
   box-shadow: 0 14px 60px #0008;
   border: 1px solid #8da49e77;
-  border-radius: 6px;
+  border-radius: 14px;
   overflow: hidden;
   padding-bottom: 13px;
   font-size: 15px;
@@ -250,7 +258,7 @@ strong {
   height: 40px;
   color: var(--gold);
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: 50px;
 }
 #play svg {
   width: 16px;
@@ -276,7 +284,7 @@ strong {
   background: var(--panel);
   padding: 8px 10px 8px 20px;
   gap: 15px;
-  border-radius: 6px;
+  border-radius: 14px;
   border: 1px solid var(--line);
 }
 .directory code {
@@ -336,6 +344,9 @@ strong {
   .preview,
   .chapters {
     width: 100%;
+  }
+  .chapters li {
+    border: none;
   }
   .walk.ready .chapters li:has([aria-expanded="false"]) {
     display: none;

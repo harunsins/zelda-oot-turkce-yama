@@ -40,12 +40,78 @@
     label(theme, light ? "Koyu temaya geç" : "Açık temaya geç");
     $('meta[name="theme-color"]').content = light ? "#fffaf0" : "#071b1c";
   }
-  theme.addEventListener("click", () => {
-    root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
-    save("zelda-oot-theme", root.dataset.theme);
-    reflectTheme();
-  });
   reflectTheme();
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  let reveal,
+    selected = root.dataset.theme || "dark";
+  const forest = new Image();
+  forest.decoding = "async";
+  forest.src = selected === "light" ? "assets/kokiri.webp" : "assets/gunduz.webp";
+  function applyTheme() {
+    root.dataset.theme = selected;
+    save("zelda-oot-theme", selected);
+    reflectTheme();
+    if (!calm.matches) {
+      theme.querySelector(selected === "light" ? ".moon" : ".sun").animate?.(
+        [
+          { transform: "rotate(-80deg) scale(.45)", opacity: 0 },
+          { transform: "rotate(12deg) scale(1.12)", opacity: 1, offset: 0.7 },
+          { transform: "none", opacity: 1 },
+        ],
+        { duration: 480, easing: "cubic-bezier(.2,.72,.24,1)" },
+      );
+    }
+  }
+  theme.addEventListener("click", () => {
+    selected = selected === "light" ? "dark" : "light";
+    reveal?.skipTransition();
+    if (!document.startViewTransition || calm.matches) {
+      applyTheme();
+      return;
+    }
+    const box = theme.getBoundingClientRect();
+    const x = box.left + box.width / 2,
+      y = box.top + box.height / 2;
+    const reach = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)));
+    root.style.setProperty("--origin", x + "px " + y + "px");
+    root.style.setProperty("--reach", reach + "px");
+    root.classList.add("eclipse");
+    const active = (reveal = document.startViewTransition(() => {
+      if (reveal === active) applyTheme();
+    }));
+    active.ready.catch(() => {});
+    active.finished.finally(() => {
+      if (active !== reveal) return;
+      reveal = null;
+      root.classList.remove("eclipse");
+      root.style.removeProperty("--origin");
+      root.style.removeProperty("--reach");
+    });
+  });
+  calm.addEventListener("change", () => {
+    if (calm.matches) reveal?.skipTransition();
+  });
+
+  if ($(".hero") && !calm.matches) {
+    const glow = document.createElement("div");
+    glow.className = "fireflies";
+    glow.setAttribute("aria-hidden", "true");
+    for (let n = 0; n < 26; n++) {
+      const light = document.createElement("i");
+      light.style.cssText =
+        "left:" +
+        ((n * 37) % 99) +
+        "%;top:" +
+        (19 + ((n * 17) % 66)) +
+        "%;animation-delay:-" +
+        ((n * 2.39) % 8) +
+        "s;animation-duration:" +
+        (6 + (n % 5)) +
+        "s";
+      glow.append(light);
+    }
+    $(".hero").prepend(glow);
+  }
 
   const audio = $("audio");
   const sound = $("#sound");
@@ -87,7 +153,7 @@
   const rail = $(".rail");
   if (!rail) return;
   const shots = [...rail.children];
-  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const motion = calm;
   const prev = $("#prev"),
     next = $("#next");
   rail.classList.add("ready");
